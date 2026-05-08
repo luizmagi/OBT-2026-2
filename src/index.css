@@ -1,0 +1,204 @@
+/* =====================================================
+   SOS Patinhas — Global Styles
+   Tema espacial futurista com glassmorphism
+   ===================================================== */
+
+/* ---------- Reset & box model ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Paleta espacial */
+  --space-bg:        #030510;
+  --space-surface:   rgba(255, 255, 255, 0.04);
+  --space-surface-2: rgba(255, 255, 255, 0.08);
+  --space-border:    rgba(255, 255, 255, 0.10);
+  --space-border-2:  rgba(120, 180, 255, 0.25);
+
+  /* Texto */
+  --text-primary:   #e8f0ff;
+  --text-secondary: #8a9fc0;
+  --text-muted:     #4a5a7a;
+
+  /* Status */
+  --intact:         #22d87a;
+  --intact-bg:      rgba(34, 216, 122, 0.12);
+  --intact-border:  rgba(34, 216, 122, 0.35);
+  --damaged:        #ff5b5b;
+  --damaged-bg:     rgba(255, 91, 91, 0.12);
+  --damaged-border: rgba(255, 91, 91, 0.35);
+
+  /* Accent */
+  --accent:      #4db8ff;
+  --accent-2:    #c084fc;
+  --accent-glow: rgba(77, 184, 255, 0.20);
+
+  /* Tipografia */
+  --font-display: 'Orbitron', 'Segoe UI', sans-serif;
+  --font-body:    'Exo 2', 'Segoe UI', system-ui, sans-serif;
+
+  /* Glassmorphism */
+  --glass-bg:     rgba(8, 12, 35, 0.70);
+  --glass-blur:   blur(16px);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.10);
+
+  /* Sombras */
+  --shadow-sm:    0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md:    0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg:    0 16px 48px rgba(0, 0, 0, 0.6);
+  --glow-accent:  0 0 20px rgba(77, 184, 255, 0.3);
+  --glow-intact:  0 0 16px rgba(34, 216, 122, 0.4);
+  --glow-damaged: 0 0 16px rgba(255, 91, 91, 0.4);
+
+  /* Espaçamento fluido base */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 3rem;
+
+  /* Raio de borda */
+  --radius-sm:   0.5rem;
+  --radius-md:   0.75rem;
+  --radius-lg:   1rem;
+  --radius-full: 9999px;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1vw + 0.5rem, 1rem);
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--space-bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---------- Background galáxia ---------- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 15%,  rgba(63,  0, 120, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 80%,  rgba(0,  40, 100, 0.40) 0%, transparent 50%),
+    radial-gradient(ellipse at 55%  5%,  rgba(100, 0,  80, 0.20) 0%, transparent 40%),
+    radial-gradient(ellipse at  5% 85%,  rgba(0,  60, 120, 0.30) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 40%,  rgba(30,  0,  80, 0.20) 0%, transparent 35%),
+    linear-gradient(135deg, #060615 0%, #080820 45%, #040410 100%);
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* ---------- Estrelas ---------- */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at  8% 12%, rgba(255,255,255,0.95) 0%, transparent 100%),
+    radial-gradient(1px 1px at 22% 33%, rgba(255,255,255,0.70) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 38%  4%, rgba(255,255,255,0.85) 0%, transparent 100%),
+    radial-gradient(1px 1px at 52% 42%, rgba(200,220,255,0.65) 0%, transparent 100%),
+    radial-gradient(1px 1px at 67% 22%, rgba(255,255,255,0.90) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 82% 58%, rgba(255,255,255,0.75) 0%, transparent 100%),
+    radial-gradient(1px 1px at 13% 68%, rgba(200,200,255,0.80) 0%, transparent 100%),
+    radial-gradient(1px 1px at 28% 82%, rgba(255,255,255,0.60) 0%, transparent 100%),
+    radial-gradient(1px 1px at 44% 73%, rgba(255,255,255,0.90) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 59% 88%, rgba(255,255,255,0.70) 0%, transparent 100%),
+    radial-gradient(1px 1px at 74% 48%, rgba(200,220,255,0.80) 0%, transparent 100%),
+    radial-gradient(1px 1px at 91%  8%, rgba(255,255,255,0.90) 0%, transparent 100%),
+    radial-gradient(1px 1px at  3% 48%, rgba(255,255,255,0.60) 0%, transparent 100%),
+    radial-gradient(1px 1px at 94% 78%, rgba(200,200,255,0.70) 0%, transparent 100%),
+    radial-gradient(1px 1px at 33% 53%, rgba(255,255,255,0.55) 0%, transparent 100%),
+    radial-gradient(1px 1px at 63% 68%, rgba(255,255,255,0.80) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 48% 18%, rgba(255,255,255,0.95) 0%, transparent 100%),
+    radial-gradient(1px 1px at 16% 38%, rgba(200,220,255,0.60) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78% 32%, rgba(255,255,255,0.70) 0%, transparent 100%),
+    radial-gradient(1px 1px at 97% 52%, rgba(255,255,255,0.80) 0%, transparent 100%),
+    radial-gradient(1px 1px at 42% 92%, rgba(200,200,255,0.65) 0%, transparent 100%),
+    radial-gradient(1px 1px at 86% 14%, rgba(255,255,255,0.85) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 55%, rgba(255,255,255,0.50) 0%, transparent 100%),
+    radial-gradient(1px 1px at 71% 95%, rgba(200,220,255,0.70) 0%, transparent 100%);
+  z-index: -1;
+  pointer-events: none;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+/* ---------- Animações globais ---------- */
+@keyframes twinkle {
+  from { opacity: 0.65; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(1.25rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 1.125rem rgba(77, 184, 255, 0.35); }
+  50%       { box-shadow: 0 0 2rem rgba(77, 184, 255, 0.70), 0 0 3.75rem rgba(77, 184, 255, 0.15); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-1.875rem); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes taskSlide {
+  from { opacity: 0; transform: translateY(-0.625rem); max-height: 0; }
+  to   { opacity: 1; transform: translateY(0); max-height: 12.5rem; }
+}
+
+/* ---------- Root ---------- */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar       { width: 0.375rem; }
+::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+::-webkit-scrollbar-thumb { background: rgba(77, 184, 255, 0.3); border-radius: 0.25rem; }
+::-webkit-scrollbar-thumb:hover { background: rgba(77, 184, 255, 0.55); }
+
+/* ---------- Tipografia base ---------- */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+}
+
+p { color: var(--text-secondary); }

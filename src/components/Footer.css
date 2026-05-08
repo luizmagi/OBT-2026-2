@@ -1,0 +1,65 @@
+/* =====================================================
+   Footer — paginação glassmorphism
+   ===================================================== */
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.75rem 1rem;
+
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-top: 1px solid var(--space-border);
+  box-shadow: 0 -4px 1.5rem rgba(0, 0, 0, 0.5);
+}
+
+.footer__btn {
+  min-width: 2.125rem;
+  height: 2.125rem;
+  padding: 0 0.375rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--space-border);
+  background: var(--space-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.03em;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.footer__btn:hover {
+  background: rgba(77, 184, 255, 0.12);
+  border-color: rgba(77, 184, 255, 0.40);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.footer__btn--active {
+  background: rgba(77, 184, 255, 0.18);
+  border-color: rgba(77, 184, 255, 0.55);
+  color: var(--accent);
+  box-shadow: 0 0 0.75rem rgba(77, 184, 255, 0.25);
+}
+
+.footer__btn--nav {
+  color: var(--text-muted);
+}
+
+.footer__btn--nav:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
